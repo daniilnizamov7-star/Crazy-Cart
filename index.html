@@ -3,178 +3,205 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Crazy Cart — Картинг Челябинск</title>
+<title>GoKarting — Картинг Челябинск</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;0,700;0,800;0,900;1,800&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;0,700;0,800;0,900&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --white:#ffffff;
-  --off:#f7f5f2;
-  --light:#eeebe6;
-  --black:#0d0d0d;
-  --gray:#6b6b6b;
-  --gray2:#b0a89e;
-  --red:#e8180c;
-  --red2:#ff4422;
-  --yellow:#ffcc00;
-  --yellow2:#ffdd33;
-  --border:#ddd8d0;
+  --white:#ffffff;--off:#f5f3ef;--light:#eceae4;
+  --black:#0c0c0c;--gray:#686868;--gray2:#afa89e;--border:#ddd8ce;
+  --blue:#1535d4;--blue2:#1e42e8;--blue-dim:rgba(21,53,212,0.08);--blue-border:rgba(21,53,212,0.22);
+  --yellow:#ffc900;--yellow2:#ffd833;
+  --green:#18b85a;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
 body{background:var(--white);color:var(--black);font-family:'Barlow',sans-serif;overflow-x:hidden;}
 
-/* ── NAV ── */
-nav{position:fixed;top:0;left:0;right:0;z-index:200;background:var(--black);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;}
-.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;color:var(--white);display:flex;align-items:center;gap:2px;}
-.nav-logo .cc{color:var(--yellow);}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:var(--black);height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:2px;color:var(--white);display:flex;align-items:center;gap:0;}
+.nav-logo .go{color:var(--yellow);}
 .nav-links{display:flex;gap:28px;}
-.nav-links a{font-size:13px;font-weight:700;color:rgba(255,255,255,.5);text-decoration:none;letter-spacing:.5px;text-transform:uppercase;transition:color .2s;}
+.nav-links a{font-size:13px;font-weight:700;color:rgba(255,255,255,.45);text-decoration:none;letter-spacing:.5px;text-transform:uppercase;transition:color .2s;}
 .nav-links a:hover{color:var(--white);}
-.nav-btn{background:var(--yellow);color:var(--black);font-family:'Barlow',sans-serif;font-weight:800;font-size:13px;padding:8px 20px;border-radius:4px;text-decoration:none;letter-spacing:.5px;text-transform:uppercase;transition:background .2s;}
-.nav-btn:hover{background:var(--yellow2);}
+.nav-btn{background:var(--blue2);color:var(--white);font-family:'Barlow',sans-serif;font-weight:800;font-size:13px;padding:8px 20px;border-radius:4px;text-decoration:none;letter-spacing:.5px;text-transform:uppercase;transition:filter .2s;}
+.nav-btn:hover{filter:brightness(1.15);}
 
-/* ── HERO ── */
-.hero{margin-top:56px;min-height:calc(100vh - 56px);background:var(--black);position:relative;display:flex;align-items:stretch;overflow:hidden;}
-
-/* diagonal split */
+/* HERO */
+.hero{margin-top:58px;background:var(--black);position:relative;overflow:hidden;display:flex;flex-direction:column;}
+.hero-main{display:flex;align-items:stretch;min-height:calc(100vh - 58px - 72px);}
 .hero-left{flex:1;padding:64px 56px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2;}
-.hero-right{width:45%;position:relative;z-index:1;}
-.hero-right::before{content:'';position:absolute;top:0;bottom:0;left:-60px;right:0;background:var(--red);clip-path:polygon(60px 0,100% 0,100% 100%,0 100%);}
-
-/* floating numbers */
-.hero-num{position:absolute;font-family:'Bebas Neue',sans-serif;font-size:280px;color:rgba(255,255,255,.04);line-height:1;top:50%;transform:translateY(-50%);right:10px;z-index:0;user-select:none;pointer-events:none;}
+.hero-right{width:42%;position:relative;overflow:hidden;}
+.hero-right::before{content:'';position:absolute;inset:0;background:var(--blue2);clip-path:polygon(70px 0,100% 0,100% 100%,0 100%);}
+.hero-right-lines{position:absolute;inset:0;z-index:1;pointer-events:none;}
+.hero-right-lines::before{content:'GO\AKAR\ATING';white-space:pre;position:absolute;font-family:'Bebas Neue',sans-serif;font-size:100px;color:rgba(255,255,255,.06);line-height:1;top:50%;right:-10px;transform:translateY(-50%);letter-spacing:4px;}
 
 .hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:var(--black);font-size:11px;font-weight:800;padding:5px 14px;border-radius:2px;text-transform:uppercase;letter-spacing:1px;margin-bottom:24px;width:fit-content;}
-.badge-dot{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 1.5s infinite;}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
+.bdot{width:7px;height:7px;border-radius:50%;background:#c00;animation:bdot 1.5s infinite;}
+@keyframes bdot{0%,100%{transform:scale(1)}50%{transform:scale(1.6)}}
 
-.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(80px,10vw,160px);line-height:.88;color:var(--white);letter-spacing:2px;margin-bottom:20px;}
-.hero h1 .line2{color:var(--yellow);display:block;}
-
-.hero-sub{font-size:18px;font-weight:400;color:rgba(255,255,255,.65);max-width:420px;line-height:1.65;margin-bottom:36px;}
-
+h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(70px,10vw,148px);line-height:.88;color:var(--white);letter-spacing:2px;margin-bottom:16px;}
+h1 .accent{color:var(--yellow);}
+h1 .line2{display:block;}
+.hero-sub{font-size:18px;color:rgba(255,255,255,.58);max-width:460px;line-height:1.65;margin-bottom:36px;}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;}
-.btn-yellow{background:var(--yellow);color:var(--black);font-family:'Barlow',sans-serif;font-weight:800;font-size:15px;padding:14px 28px;border-radius:4px;text-decoration:none;text-transform:uppercase;letter-spacing:.5px;transition:transform .15s,background .2s;display:inline-block;border:none;cursor:pointer;}
-.btn-yellow:hover{background:var(--yellow2);transform:translateY(-2px);}
-.btn-outline{background:transparent;color:var(--white);font-family:'Barlow',sans-serif;font-weight:700;font-size:15px;padding:14px 28px;border-radius:4px;text-decoration:none;text-transform:uppercase;letter-spacing:.5px;border:2px solid rgba(255,255,255,.2);transition:border-color .2s;display:inline-block;}
-.btn-outline:hover{border-color:rgba(255,255,255,.6);}
+.btn-blue{background:var(--blue2);color:#fff;font-family:'Barlow',sans-serif;font-weight:800;font-size:15px;padding:14px 28px;border-radius:4px;text-decoration:none;text-transform:uppercase;letter-spacing:.5px;transition:filter .2s,transform .15s;display:inline-block;border:none;cursor:pointer;}
+.btn-blue:hover{filter:brightness(1.15);transform:translateY(-2px);}
+.btn-yellow{background:var(--yellow);color:var(--black);font-family:'Barlow',sans-serif;font-weight:800;font-size:15px;padding:14px 28px;border-radius:4px;text-decoration:none;text-transform:uppercase;letter-spacing:.5px;transition:filter .2s,transform .15s;display:inline-block;border:none;cursor:pointer;}
+.btn-yellow:hover{filter:brightness(1.1);transform:translateY(-2px);}
+.btn-outline-w{background:transparent;color:#fff;font-family:'Barlow',sans-serif;font-weight:700;font-size:15px;padding:14px 28px;border-radius:4px;text-decoration:none;text-transform:uppercase;letter-spacing:.5px;border:2px solid rgba(255,255,255,.2);transition:border-color .2s;display:inline-block;}
+.btn-outline-w:hover{border-color:rgba(255,255,255,.5);}
+.btn-outline-b{background:transparent;color:var(--black);font-family:'Barlow',sans-serif;font-weight:700;font-size:15px;padding:14px 28px;border-radius:4px;text-decoration:none;text-transform:uppercase;letter-spacing:.5px;border:2px solid var(--border);transition:border-color .2s;display:inline-block;}
+.btn-outline-b:hover{border-color:var(--black);}
 
-/* stats bar */
-.hero-stats{position:relative;z-index:2;background:var(--yellow);display:flex;}
-.hs{flex:1;padding:18px 24px;border-right:2px solid rgba(0,0,0,.12);text-align:center;}
+/* STATS */
+.hero-stats{background:var(--yellow);display:flex;border-top:3px solid var(--black);}
+.hs{flex:1;padding:18px 20px;border-right:2px solid rgba(0,0,0,.1);text-align:center;}
 .hs:last-child{border-right:none;}
-.hs-val{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--black);line-height:1;}
-.hs-label{font-size:11px;font-weight:800;color:rgba(0,0,0,.5);text-transform:uppercase;letter-spacing:.8px;margin-top:2px;}
+.hs-val{font-family:'Bebas Neue',sans-serif;font-size:34px;color:var(--black);line-height:1;}
+.hs-label{font-size:11px;font-weight:800;color:rgba(0,0,0,.45);text-transform:uppercase;letter-spacing:.8px;margin-top:2px;}
 
-/* big right text */
-.hero-big-text{position:absolute;bottom:24px;right:32px;z-index:3;text-align:right;}
-.hbt-line{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(20px,3vw,36px);color:var(--white);line-height:1;text-transform:uppercase;letter-spacing:1px;}
-
-/* ── TICKER ── */
-.ticker{background:var(--yellow);overflow:hidden;padding:10px 0;border-top:3px solid var(--black);border-bottom:3px solid var(--black);}
-.ticker-inner{display:flex;gap:0;animation:tick 18s linear infinite;width:max-content;}
-.ticker-item{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;color:var(--black);padding:0 32px;white-space:nowrap;}
-.ticker-item::after{content:'✦';margin-left:32px;color:var(--red);}
+/* TICKER */
+.ticker{background:var(--blue2);overflow:hidden;padding:10px 0;border-top:3px solid var(--black);border-bottom:3px solid var(--black);}
+.ticker-inner{display:flex;animation:tick 22s linear infinite;width:max-content;}
+.ticker-item{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;color:#fff;padding:0 32px;white-space:nowrap;}
+.ticker-item::after{content:'✦';margin-left:32px;color:var(--yellow);}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-/* ── SECTIONS ── */
+/* SECTIONS */
 section{padding:88px 28px;}
 .container{max-width:1100px;margin:0 auto;}
-.stag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:12px;}
-.stag::before{content:'';width:24px;height:3px;background:var(--red);}
-.stitle{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,6vw,72px);color:var(--black);line-height:.95;margin-bottom:16px;letter-spacing:1px;}
+.stag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--blue2);margin-bottom:12px;}
+.stag::before{content:'';width:24px;height:3px;background:var(--blue2);}
+.stag.light{color:var(--yellow);}
+.stag.light::before{background:var(--yellow);}
+.stitle{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,5.5vw,66px);color:var(--black);line-height:.95;margin-bottom:16px;letter-spacing:1px;}
+.stitle.white{color:#fff;}
 .ssub{font-size:17px;color:var(--gray);max-width:540px;line-height:1.7;}
-
-/* reveal */
+.ssub.white{color:rgba(255,255,255,.55);}
 .rv{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease;}
 .rv.vis{opacity:1;transform:none;}
 
-/* ── FEATURES ── */
+/* FEATURES */
 #features{background:var(--off);}
 .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:52px;}
-.feat-card{background:var(--white);padding:32px 28px;position:relative;overflow:hidden;transition:background .2s;}
-.feat-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:var(--yellow);transform:scaleX(0);transform-origin:left;transition:transform .3s;}
+.feat-card{background:var(--white);padding:32px 28px;position:relative;overflow:hidden;transition:background .25s;}
+.feat-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:var(--blue2);transform:scaleX(0);transform-origin:left;transition:transform .3s;}
 .feat-card:hover{background:var(--black);}
 .feat-card:hover::after{transform:scaleX(1);}
-.feat-card:hover .fc-t,.feat-card:hover .fc-d{color:var(--white);}
+.feat-card:hover .fc-num{color:rgba(255,255,255,.05);}
+.feat-card:hover .fc-t,.feat-card:hover .fc-d{color:#fff;}
 .feat-card:hover .fc-tag{background:var(--yellow);color:var(--black);}
-.fc-num{font-family:'Bebas Neue',sans-serif;font-size:52px;color:var(--light);line-height:1;margin-bottom:12px;transition:color .2s;}
-.feat-card:hover .fc-num{color:rgba(255,255,255,.1);}
-.fc-t{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;color:var(--black);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px;transition:color .2s;}
-.fc-d{font-size:14px;color:var(--gray);line-height:1.6;transition:color .2s;}
-.fc-tag{display:inline-block;margin-top:14px;font-size:11px;font-weight:800;color:var(--red);background:rgba(232,24,12,.08);padding:4px 10px;border-radius:2px;text-transform:uppercase;letter-spacing:.5px;transition:background .2s,color .2s;}
+.fc-num{font-family:'Bebas Neue',sans-serif;font-size:52px;color:var(--light);line-height:1;margin-bottom:12px;transition:color .25s;}
+.fc-t{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;color:var(--black);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px;transition:color .25s;}
+.fc-d{font-size:14px;color:var(--gray);line-height:1.65;transition:color .25s;}
+.fc-tag{display:inline-block;margin-top:14px;font-size:11px;font-weight:800;color:var(--blue2);background:var(--blue-dim);padding:4px 10px;border-radius:2px;text-transform:uppercase;letter-spacing:.5px;transition:all .25s;}
 
-/* ── PRICE ── */
-#price{background:var(--white);}
-.price-wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;border:3px solid var(--black);margin-top:52px;overflow:hidden;}
-.price-left{background:var(--black);padding:48px 44px;}
-.price-right{background:var(--off);padding:48px 44px;border-left:3px solid var(--black);}
-.price-toggle{display:flex;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:4px;width:fit-content;margin-bottom:28px;}
-.pt{padding:8px 24px;border-radius:2px;font-family:'Barlow',sans-serif;font-size:13px;font-weight:800;cursor:pointer;border:none;background:transparent;color:rgba(255,255,255,.4);transition:all .2s;text-transform:uppercase;letter-spacing:.5px;}
-.pt.on{background:var(--yellow);color:var(--black);}
-.price-val-row{display:flex;align-items:baseline;gap:6px;margin-bottom:6px;}
-.price-big{font-family:'Bebas Neue',sans-serif;font-size:96px;color:var(--white);line-height:.9;}
-.price-cur{font-size:28px;font-weight:800;color:rgba(255,255,255,.5);}
-.price-desc{font-size:14px;color:rgba(255,255,255,.5);margin-bottom:36px;}
-.price-includes{margin-bottom:36px;}
-.pi-title{font-size:11px;font-weight:800;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;}
-.pi-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06);}
-.pi-item:last-child{border-bottom:none;}
-.pi-check{width:20px;height:20px;border-radius:50%;background:var(--yellow);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--black);font-weight:800;flex-shrink:0;}
-.pi-text{font-size:14px;color:rgba(255,255,255,.75);font-weight:600;}
-.price-cta{display:block;text-align:center;background:var(--yellow);color:var(--black);font-family:'Barlow',sans-serif;font-weight:800;font-size:15px;padding:16px;border-radius:4px;text-decoration:none;text-transform:uppercase;letter-spacing:.5px;transition:background .2s,transform .15s;}
-.price-cta:hover{background:var(--yellow2);transform:translateY(-2px);}
+/* KARTS */
+#karts{background:var(--white);}
+.karts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:52px;border:3px solid var(--black);overflow:hidden;}
+.kart-card{background:var(--off);padding:32px 28px;border-right:2px solid var(--border);position:relative;}
+.kart-card:last-child{border-right:none;}
+.kart-card.featured{background:var(--black);}
+.kc-badge{position:absolute;top:14px;right:14px;background:var(--yellow);color:var(--black);font-size:10px;font-weight:800;padding:4px 10px;border-radius:2px;text-transform:uppercase;letter-spacing:1px;}
+.kc-icon{font-size:44px;margin-bottom:16px;}
+.kc-name{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1px;margin-bottom:6px;color:var(--black);}
+.kart-card.featured .kc-name{color:#fff;}
+.kc-sub{font-size:13px;color:var(--gray);margin-bottom:20px;line-height:1.5;}
+.kart-card.featured .kc-sub{color:rgba(255,255,255,.45);}
+.kc-specs{display:flex;flex-direction:column;gap:0;margin-bottom:24px;border:1px solid var(--border);border-radius:4px;overflow:hidden;}
+.kart-card.featured .kc-specs{border-color:rgba(255,255,255,.08);}
+.kcs{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--border);font-size:13px;}
+.kart-card.featured .kcs{border-color:rgba(255,255,255,.07);}
+.kcs:last-child{border-bottom:none;}
+.kcs-label{color:var(--gray);font-weight:600;}
+.kart-card.featured .kcs-label{color:rgba(255,255,255,.4);}
+.kcs-val{font-weight:800;color:var(--black);}
+.kart-card.featured .kcs-val{color:#fff;}
+.kc-price{font-family:'Bebas Neue',sans-serif;font-size:52px;color:var(--blue2);line-height:1;margin-bottom:4px;}
+.kart-card.featured .kc-price{color:var(--yellow);}
+.kc-price-note{font-size:12px;color:var(--gray);margin-bottom:20px;}
+.kart-card.featured .kc-price-note{color:rgba(255,255,255,.3);}
 
-/* right side extras */
-.pr-title{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--black);letter-spacing:1px;margin-bottom:6px;}
-.pr-sub{font-size:14px;color:var(--gray);margin-bottom:32px;line-height:1.5;}
-.extra-item{padding:20px 0;border-bottom:2px solid var(--border);}
-.extra-item:last-child{border-bottom:none;}
-.ei-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
-.ei-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:18px;text-transform:uppercase;letter-spacing:.5px;}
-.ei-price{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--red);}
-.ei-desc{font-size:13px;color:var(--gray);line-height:1.5;}
+/* LOYALTY TEASER */
+#loyalty{background:var(--black);position:relative;overflow:hidden;padding:88px 28px;}
+.lt-stripe{position:absolute;top:0;right:0;width:40%;height:100%;background:var(--blue2);clip-path:polygon(80px 0,100% 0,100% 100%,0 100%);}
+.lt-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;max-width:1100px;margin:0 auto;}
+.lt-perks{display:flex;flex-direction:column;gap:18px;margin-top:32px;}
+.lt-perk{display:flex;gap:14px;align-items:flex-start;}
+.lp-ico{width:40px;height:40px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.lp-t{font-size:14px;font-weight:800;color:#fff;margin-bottom:3px;}
+.lp-d{font-size:13px;color:rgba(255,255,255,.42);line-height:1.5;}
 
-/* ── BIRTHDAY ── */
-#birthday{background:var(--black);position:relative;overflow:hidden;}
-.bday-accent{position:absolute;top:0;right:0;width:40%;height:100%;background:var(--red);clip-path:polygon(80px 0,100% 0,100% 100%,0 100%);z-index:0;}
-.bday-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
-.bday-left .stag{color:var(--yellow);}
-.bday-left .stag::before{background:var(--yellow);}
-.bday-left .stitle{color:var(--white);}
-.bday-left .ssub{color:rgba(255,255,255,.6);}
-.bday-steps{display:flex;flex-direction:column;gap:20px;margin-top:36px;}
-.bstep{display:flex;gap:16px;align-items:flex-start;}
-.bs-n{font-family:'Bebas Neue',sans-serif;font-size:48px;color:var(--yellow);line-height:.9;flex-shrink:0;width:44px;}
-.bs-body{}
-.bs-t{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:17px;text-transform:uppercase;color:var(--white);letter-spacing:.5px;margin-bottom:4px;}
-.bs-d{font-size:13px;color:rgba(255,255,255,.55);line-height:1.6;}
-.bday-card{background:var(--white);border-radius:4px;padding:36px;}
-.bc-icon{font-size:52px;margin-bottom:16px;}
-.bc-t{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--black);letter-spacing:1px;margin-bottom:8px;}
-.bc-d{font-size:14px;color:var(--gray);margin-bottom:24px;line-height:1.6;}
-.bc-list{margin-bottom:24px;}
-.bc-item{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);}
-.bc-item:last-child{border-bottom:none;}
-.bc-dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex-shrink:0;}
-.bc-text{font-size:13px;font-weight:600;color:var(--black);}
-.bc-price-row{display:flex;align-items:baseline;gap:6px;margin-bottom:4px;}
-.bc-price{font-family:'Bebas Neue',sans-serif;font-size:52px;color:var(--red);line-height:1;}
-.bc-from{font-size:14px;color:var(--gray);}
-.bc-note{font-size:12px;color:var(--gray);margin-bottom:20px;}
+/* PHONE MOCKUP */
+.phone-wrap{background:#fff;border-radius:8px;padding:24px;max-width:300px;margin:0 auto;box-shadow:0 32px 80px rgba(0,0,0,.4);}
+.pw-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.pw-logo{font-family:'Bebas Neue',sans-serif;font-size:15px;color:var(--blue2);letter-spacing:1px;}
+.pw-bell{width:30px;height:30px;background:var(--off);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:15px;}
+.race-card{background:linear-gradient(135deg,#060c28,#0d1844,#0a0f30);border:1px solid rgba(30,66,232,.35);border-radius:10px;padding:18px;margin-bottom:14px;position:relative;overflow:hidden;}
+.race-card::before{content:'';position:absolute;top:-20px;right:-20px;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle,rgba(30,66,232,.35),transparent 70%);}
+.rc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.rc-brand{font-family:'Bebas Neue',sans-serif;font-size:13px;color:var(--blue2);letter-spacing:1px;}
+.rc-lvl{font-size:10px;color:rgba(255,255,255,.45);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:100px;}
+.rc-pts{font-family:'Bebas Neue',sans-serif;font-size:48px;color:#fff;line-height:.9;margin-bottom:4px;}
+.rc-pts-label{font-size:11px;color:rgba(255,255,255,.3);margin-bottom:12px;}
+.rc-bar-bg{background:rgba(255,255,255,.08);border-radius:100px;height:5px;margin-bottom:5px;}
+.rc-bar{width:68%;background:linear-gradient(90deg,var(--blue2),#4d6fff);border-radius:100px;height:5px;}
+.rc-bar-note{display:flex;justify-content:space-between;font-size:9px;color:rgba(255,255,255,.25);}
+.rc-driver{font-family:'Bebas Neue',sans-serif;font-size:14px;color:#fff;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.06);}
+.pw-levels{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:12px;}
+.lvl{background:var(--off);border-radius:6px;padding:7px 3px;text-align:center;}
+.lvl.active{background:var(--blue-dim);border:1px solid var(--blue-border);}
+.lvl-ico{font-size:14px;margin-bottom:2px;}
+.lvl-name{font-size:8px;font-weight:800;color:var(--gray);text-transform:uppercase;}
+.lvl.active .lvl-name{color:var(--blue2);}
+.pw-hist{background:var(--off);border-radius:6px;padding:10px 12px;}
+.hist-title{font-size:10px;font-weight:800;color:var(--gray2);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+.hist-row{display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);}
+.hist-row:last-child{border-bottom:none;}
+.hist-l{display:flex;align-items:center;gap:7px;}
+.hist-ico{font-size:14px;}
+.hist-info{}
+.hist-name{font-size:11px;font-weight:700;color:var(--black);}
+.hist-date{font-size:9px;color:var(--gray2);}
+.hist-pts{font-family:'Bebas Neue',sans-serif;font-size:14px;}
+.hist-pts.plus{color:var(--green);}
+.hist-pts.minus{color:#d42;}
 
-/* ── BOOKING ── */
-#booking{background:var(--off);}
+/* CLUB CTA */
+#club-cta{background:var(--yellow);}
+.club-cta-inner{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
+.cta-perks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px;}
+.cta-perk{background:rgba(0,0,0,.06);border-radius:6px;padding:14px;}
+.cp-ico{font-size:20px;margin-bottom:6px;}
+.cp-title{font-size:13px;font-weight:800;color:var(--black);}
+.cp-desc{font-size:12px;color:rgba(0,0,0,.5);margin-top:2px;line-height:1.4;}
+.cta-right{text-align:center;}
+.cta-big-num{font-family:'Bebas Neue',sans-serif;font-size:120px;color:rgba(0,0,0,.08);line-height:1;margin-bottom:-20px;}
+.cta-card-preview{background:var(--black);border-radius:12px;padding:24px;display:inline-block;text-align:left;width:100%;}
+.cp-brand{font-family:'Bebas Neue',sans-serif;font-size:13px;color:var(--blue2);letter-spacing:1px;margin-bottom:12px;}
+.cp-pts-row{display:flex;align-items:baseline;gap:6px;margin-bottom:8px;}
+.cp-pts{font-family:'Bebas Neue',sans-serif;font-size:44px;color:#fff;line-height:1;}
+.cp-pts-label{font-size:12px;color:rgba(255,255,255,.35);}
+.cp-bar-bg{background:rgba(255,255,255,.08);border-radius:100px;height:4px;margin-bottom:12px;}
+.cp-bar{width:62%;background:linear-gradient(90deg,var(--blue2),#5577ff);border-radius:100px;height:4px;}
+.cp-driver{font-family:'Bebas Neue',sans-serif;font-size:14px;color:#fff;padding-top:12px;border-top:1px solid rgba(255,255,255,.06);}
+.cta-stag{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:rgba(0,0,0,.4);margin-bottom:10px;}
+.cta-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,5vw,58px);color:var(--black);line-height:.95;margin-bottom:14px;letter-spacing:1px;}
+.cta-desc{font-size:16px;color:rgba(0,0,0,.6);line-height:1.65;margin-bottom:28px;}
+
+/* BOOKING */
+#booking{background:var(--white);}
 .booking-grid{display:grid;grid-template-columns:5fr 4fr;gap:48px;margin-top:52px;}
-.form-card{background:var(--white);border:2px solid var(--black);padding:40px;}
-.form-title{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:1px;margin-bottom:28px;}
-.fg{margin-bottom:18px;}
+.form-card{background:var(--off);border:3px solid var(--black);padding:40px;}
+.form-title{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:1px;margin-bottom:28px;}
+.fg{margin-bottom:16px;}
 .fg label{display:block;font-size:11px;font-weight:800;color:var(--gray);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
-.fg input,.fg select,.fg textarea{width:100%;background:var(--off);border:2px solid var(--border);border-radius:0;padding:12px 14px;color:var(--black);font-family:'Barlow',sans-serif;font-size:15px;font-weight:600;outline:none;transition:border-color .2s;-webkit-appearance:none;}
+.fg input,.fg select,.fg textarea{width:100%;background:#fff;border:2px solid var(--border);border-radius:0;padding:12px 14px;color:var(--black);font-family:'Barlow',sans-serif;font-size:15px;font-weight:600;outline:none;transition:border-color .2s;-webkit-appearance:none;}
 .fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--black);}
-.fg select option{background:var(--white);}
-.fg textarea{resize:vertical;min-height:90px;}
+.fg select option{background:#fff;}
+.fg textarea{resize:vertical;min-height:88px;}
 .fg-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
 .form-submit{width:100%;background:var(--black);color:var(--yellow);font-family:'Barlow',sans-serif;font-weight:800;font-size:15px;padding:16px;border:none;cursor:pointer;text-transform:uppercase;letter-spacing:1px;transition:background .2s;margin-top:4px;}
 .form-submit:hover{background:#222;}
@@ -186,70 +213,68 @@ section{padding:88px 28px;}
 .clink:hover{padding-left:8px;}
 .cl-ico{width:44px;height:44px;background:var(--black);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;border-radius:2px;}
 .cl-label{font-size:11px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.5px;}
-.cl-val{font-size:16px;font-weight:800;color:var(--black);}
-.hours-block{margin-top:32px;background:var(--black);padding:24px;}
-.hb-title{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--yellow);letter-spacing:1px;margin-bottom:16px;}
+.cl-val{font-size:15px;font-weight:800;color:var(--black);}
+.hours-block{margin-top:28px;background:var(--black);padding:24px;}
+.hb-title{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--yellow);letter-spacing:1px;margin-bottom:14px;}
 .hb-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:13px;}
 .hb-row:last-child{border-bottom:none;}
-.hb-day{color:rgba(255,255,255,.5);font-weight:600;}
-.hb-time{color:var(--white);font-weight:800;}
+.hb-day{color:rgba(255,255,255,.45);font-weight:600;}
+.hb-time{color:#fff;font-weight:800;}
 
-/* ── REVIEWS ── */
-#reviews{background:var(--white);}
+/* REVIEWS */
+#reviews{background:var(--off);}
 .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:52px;}
-.rev-card{background:var(--off);padding:28px;position:relative;}
+.rev-card{background:var(--white);padding:28px;}
 .rev-quote{font-family:'Bebas Neue',sans-serif;font-size:72px;color:var(--yellow);line-height:.8;margin-bottom:8px;}
-.rev-text{font-size:15px;color:var(--black);line-height:1.7;margin-bottom:20px;font-style:italic;}
-.rev-stars{color:var(--red);font-size:14px;margin-bottom:12px;letter-spacing:2px;}
+.rev-stars{color:#e8180c;font-size:14px;margin-bottom:10px;letter-spacing:2px;}
+.rev-text{font-size:14px;color:var(--black);line-height:1.75;margin-bottom:20px;font-style:italic;}
 .rev-author{display:flex;align-items:center;gap:10px;padding-top:16px;border-top:2px solid var(--border);}
 .rev-av{width:36px;height:36px;border-radius:50%;background:var(--black);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--yellow);}
 .rev-name{font-size:13px;font-weight:800;color:var(--black);}
 .rev-date{font-size:11px;color:var(--gray);}
 
-/* ── LOCATION ── */
-#location{background:var(--off);}
-.loc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;margin-top:52px;}
-.loc-items{display:flex;flex-direction:column;gap:0;}
+/* LOCATION */
+#location{background:var(--white);}
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;margin-top:52px;}
+.loc-items{display:flex;flex-direction:column;}
 .loc-item{display:flex;gap:16px;align-items:flex-start;padding:20px 0;border-bottom:2px solid var(--border);}
-.loc-item:last-child{border-bottom:none;}
+.loc-item:last-of-type{border-bottom:none;}
 .loc-ico{width:44px;height:44px;background:var(--black);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
 .loc-t{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;}
 .loc-d{font-size:14px;color:var(--gray);line-height:1.5;}
-.loc-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;}
-.loc-map{background:var(--light);border:3px solid var(--black);height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:14px;color:var(--gray);}
+.loc-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;}
+.loc-map{background:var(--off);border:3px solid var(--black);height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:14px;color:var(--gray);}
 .loc-map span{font-size:40px;}
 
-/* ── FOOTER ── */
+/* FOOTER */
 footer{background:var(--black);padding:32px 28px;}
 .footer-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
-.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--white);}
-.footer-logo .cc{color:var(--yellow);}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:#fff;}
+.footer-logo .go{color:var(--yellow);}
 .footer-copy{font-size:12px;color:rgba(255,255,255,.3);}
 .footer-link{font-size:12px;color:rgba(255,255,255,.3);text-decoration:none;}
+.footer-link:hover{color:rgba(255,255,255,.6);}
 
-/* ── MODAL ── */
-.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:300;display:none;align-items:center;justify-content:center;padding:24px;}
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:300;display:none;align-items:center;justify-content:center;padding:24px;}
 .modal-bg.open{display:flex;}
-.modal{background:var(--white);padding:48px 40px;max-width:420px;width:100%;text-align:center;}
+.modal{background:#fff;padding:48px 40px;max-width:420px;width:100%;text-align:center;}
 .modal-ico{font-size:52px;margin-bottom:16px;}
 .modal-t{font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:1px;color:var(--black);margin-bottom:8px;}
 .modal-d{font-size:15px;color:var(--gray);margin-bottom:28px;line-height:1.6;}
 .modal-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
 .modal-btn{padding:13px 28px;font-family:'Barlow',sans-serif;font-weight:800;font-size:14px;cursor:pointer;border:none;text-decoration:none;text-transform:uppercase;letter-spacing:.5px;display:inline-block;}
 .modal-btn.yellow{background:var(--yellow);color:var(--black);}
-.modal-btn.dark{background:var(--black);color:var(--white);}
+.modal-btn.dark{background:var(--black);color:#fff;}
 
-/* ── RESPONSIVE ── */
+/* RESPONSIVE */
 @media(max-width:1000px){
-  .feat-grid{grid-template-columns:1fr 1fr;}
-  .price-wrap{grid-template-columns:1fr;}
-  .price-left{border-bottom:3px solid var(--black);}
-  .price-right{border-left:none;}
-  .bday-inner{grid-template-columns:1fr;}
-  .bday-accent{display:none;}
-  .booking-grid{grid-template-columns:1fr;}
-  .rev-grid{grid-template-columns:1fr 1fr;}
-  .loc-wrap{grid-template-columns:1fr;}
+  .feat-grid,.karts-grid,.rev-grid{grid-template-columns:1fr 1fr;}
+  .club-cta-inner{grid-template-columns:1fr;}
+  .kart-card{border-right:none;border-bottom:2px solid var(--border);}
+  .lt-inner,.booking-grid,.loc-grid{grid-template-columns:1fr;}
+  .lt-stripe{display:none;}
+  .phone-wrap{max-width:100%;}
 }
 @media(max-width:640px){
   .nav-links{display:none;}
@@ -257,22 +282,23 @@ footer{background:var(--black);padding:32px 28px;}
   .hero-right{display:none;}
   .hero-stats{flex-wrap:wrap;}
   .hs{flex:0 0 50%;}
-  .feat-grid,.rev-grid{grid-template-columns:1fr;}
+  .hs:nth-child(2){border-right:none;}
+  .hs:nth-child(3),.hs:nth-child(4){border-top:2px solid rgba(0,0,0,.08);}
+  .feat-grid,.karts-grid,.rev-grid{grid-template-columns:1fr;}
   .fg-row{grid-template-columns:1fr;}
-  .hero-big-text{display:none;}
+  .plan{padding:32px 24px;}
 }
 </style>
 </head>
 <body>
 
-<!-- NAV -->
 <nav>
-  <div class="nav-logo"><span class="cc">CRAZY</span>CART</div>
+  <div class="nav-logo"><span class="go">GO</span>KARTING</div>
   <div class="nav-links">
     <a href="#features">Картодром</a>
-    <a href="#price">Цены</a>
-    <a href="#birthday">День рождения</a>
-    <a href="#reviews">Отзывы</a>
+    <a href="#karts">Карты</a>
+    <a href="#loyalty">Клуб</a>
+    <a href="#booking">Запись</a>
   </div>
   <a href="#booking" class="nav-btn">Записаться</a>
 </nav>
@@ -280,49 +306,46 @@ footer{background:var(--black);padding:32px 28px;}
 <!-- HERO -->
 <div>
   <div class="hero">
-    <div class="hero-left">
-      <div class="hero-badge">
-        <div class="badge-dot"></div>
-        Открыто сегодня · 10:00 – 22:00
+    <div class="hero-main">
+      <div class="hero-left">
+        <div class="hero-badge"><div class="bdot"></div>Открыто сегодня · 11:00–23:00</div>
+        <h1><span class="accent">GO</span><span class="line2">KARTING</span></h1>
+        <p class="hero-sub">Самый большой крытый картодром Челябинска. 450 метров трассы, бензиновые карты до 12 л.с., школа пилотов и программа лояльности.</p>
+        <div class="hero-actions">
+          <a href="#booking" class="btn-blue">🏎 Забронировать заезд</a>
+          <a href="loyalty.html" class="btn-yellow">🏆 Клуб гонщиков</a>
+        </div>
       </div>
-      <h1>CRAZY<span class="line2">CART</span></h1>
-      <p class="hero-sub">Дрифт-карты, адреналин и дни рождения, которые дети запомнят навсегда. Челябинск.</p>
-      <div class="hero-actions">
-        <a href="#booking" class="btn-yellow">🎂 Забронировать праздник</a>
-        <a href="#price" class="btn-outline">Цены</a>
+      <div class="hero-right">
+        <div class="hero-right-lines"></div>
       </div>
-      <div class="hero-big-text">
-        <div class="hbt-line">Дрифт</div>
-        <div class="hbt-line">Скорость</div>
-        <div class="hbt-line">Адреналин</div>
-      </div>
-    </div>
-    <div class="hero-right">
-      <div class="hero-num">1</div>
     </div>
   </div>
   <div class="hero-stats">
-    <div class="hs"><div class="hs-val">4.9★</div><div class="hs-label">Рейтинг 2ГИС</div></div>
-    <div class="hs"><div class="hs-val">3+</div><div class="hs-label">Типа картов</div></div>
-    <div class="hs"><div class="hs-val">5+</div><div class="hs-label">Лет возраст</div></div>
+    <div class="hs"><div class="hs-val">450м</div><div class="hs-label">Длина трассы</div></div>
+    <div class="hs"><div class="hs-val">12</div><div class="hs-label">Поворотов</div></div>
+    <div class="hs"><div class="hs-val">12 л.с.</div><div class="hs-label">Мощность карта</div></div>
     <div class="hs"><div class="hs-val">0₽</div><div class="hs-label">Для зрителей</div></div>
   </div>
 </div>
 
-<!-- TICKER -->
 <div class="ticker">
   <div class="ticker-inner">
-    <span class="ticker-item">Дрифт-карты</span>
+    <span class="ticker-item">450 метров трассы</span>
+    <span class="ticker-item">12 поворотов</span>
+    <span class="ticker-item">Школа картинга</span>
+    <span class="ticker-item">Турниры</span>
     <span class="ticker-item">Дни рождения</span>
     <span class="ticker-item">Корпоративы</span>
-    <span class="ticker-item">Турниры</span>
-    <span class="ticker-item">Семейный формат</span>
+    <span class="ticker-item">Клуб гонщиков</span>
     <span class="ticker-item">Экипировка включена</span>
-    <span class="ticker-item">Дрифт-карты</span>
+    <span class="ticker-item">450 метров трассы</span>
+    <span class="ticker-item">12 поворотов</span>
+    <span class="ticker-item">Школа картинга</span>
+    <span class="ticker-item">Турниры</span>
     <span class="ticker-item">Дни рождения</span>
     <span class="ticker-item">Корпоративы</span>
-    <span class="ticker-item">Турниры</span>
-    <span class="ticker-item">Семейный формат</span>
+    <span class="ticker-item">Клуб гонщиков</span>
     <span class="ticker-item">Экипировка включена</span>
   </div>
 </div>
@@ -332,154 +355,199 @@ footer{background:var(--black);padding:32px 28px;}
   <div class="container">
     <div class="rv">
       <div class="stag">Картодром</div>
-      <h2 class="stitle">Всё для<br>настоящих гонщиков</h2>
+      <h2 class="stitle">Самая большая крытая трасса<br>в Челябинске</h2>
+      <p class="ssub">Всесезонный картодром с профессиональными бензиновыми картами и настоящей гоночной атмосферой</p>
     </div>
     <div class="feat-grid">
       <div class="feat-card rv">
         <div class="fc-num">01</div>
-        <div class="fc-t">Дрифт-карты</div>
-        <div class="fc-d">Электрические карты с задним приводом — для красивых заносов. Просто и безопасно даже для первого раза.</div>
-        <div class="fc-tag">от 5 лет</div>
+        <div class="fc-t">Трасса 450 метров</div>
+        <div class="fc-d">12 живых поворотов, динамичная конфигурация — скучно не будет. Самая большая крытая трасса в городе.</div>
+        <div class="fc-tag">Всесезонная</div>
       </div>
       <div class="feat-card rv">
         <div class="fc-num">02</div>
-        <div class="fc-t">Полная безопасность</div>
-        <div class="fc-d">Шлем, перчатки, инструктаж перед заездом. Трасса с бортиками — родители спокойны, дети в восторге.</div>
-        <div class="fc-tag">Экипировка включена</div>
+        <div class="fc-t">Бензиновые карты</div>
+        <div class="fc-d">Карты последнего поколения мощностью от 6,5 до 12 л.с. — для детей, взрослых и дуэта с ребёнком.</div>
+        <div class="fc-tag">До 12 л.с.</div>
       </div>
       <div class="feat-card rv">
         <div class="fc-num">03</div>
-        <div class="fc-t">Турниры и рекорды</div>
-        <div class="fc-d">Таблица рекордов трассы каждый месяц. Регулярные соревнования с призами для постоянных гонщиков.</div>
-        <div class="fc-tag">Каждый месяц</div>
+        <div class="fc-t">Полная экипировка</div>
+        <div class="fc-d">Комбинезон, шлем, балаклава — всё выдаётся бесплатно. Инструктаж и настройка карта под пилота перед заездом.</div>
+        <div class="fc-tag">Бесплатно</div>
       </div>
       <div class="feat-card rv">
         <div class="fc-num">04</div>
-        <div class="fc-t">Корпоративы</div>
-        <div class="fc-d">Командные гонки, аренда трассы целиком, грамоты победителям. Адреналин лучше любого боулинга.</div>
-        <div class="fc-tag">Под ключ</div>
+        <div class="fc-t">Школа картинга</div>
+        <div class="fc-d">Профессиональное обучение вождению для детей и взрослых. От азов до участия в турнирах.</div>
+        <div class="fc-tag">Дети и взрослые</div>
       </div>
       <div class="feat-card rv">
         <div class="fc-num">05</div>
-        <div class="fc-t">Семейный формат</div>
-        <div class="fc-d">Ребёнок гоняет — родители болеют с трибуны или идут по магазинам ТРЦ. Зрители бесплатно.</div>
-        <div class="fc-tag">Зрители бесплатно</div>
+        <div class="fc-t">Турниры и соревнования</div>
+        <div class="fc-d">Регулярные гонки среди постоянных клиентов. Таблица рекордов трассы, кубки и дипломы победителям.</div>
+        <div class="fc-tag">Каждый месяц</div>
       </div>
       <div class="feat-card rv">
         <div class="fc-num">06</div>
-        <div class="fc-t">В ТРЦ — удобно</div>
-        <div class="fc-d">Бесплатная парковка, кафе рядом. Легко добраться из любого района Челябинска.</div>
-        <div class="fc-tag">Парковка бесплатно</div>
+        <div class="fc-t">Праздники</div>
+        <div class="fc-d">Дни рождения, корпоративы, аренда картодрома целиком. Организуем программу под вашу группу.</div>
+        <div class="fc-tag">Под ключ</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- PRICE -->
-<section id="price">
+<!-- KARTS -->
+<section id="karts">
   <div class="container">
     <div class="rv">
-      <div class="stag">Тариф</div>
-      <h2 class="stitle">Один тариф —<br>всё включено</h2>
+      <div class="stag">Парк картов</div>
+      <h2 class="stitle">Выбери своего зверя</h2>
+      <p class="ssub">Три типа бензиновых картов для пилотов любого возраста и уровня подготовки</p>
     </div>
-    <div class="price-wrap rv">
-      <div class="price-left">
-        <div class="price-toggle">
-          <button class="pt on" onclick="setDay('wd',this)">Будни</button>
-          <button class="pt" onclick="setDay('we',this)">Выходные</button>
+    <div class="karts-grid">
+      <div class="kart-card rv">
+        <div class="kc-badge">Детский</div>
+        <div class="kc-icon">🟢</div>
+        <div class="kc-name">Детский карт</div>
+        <div class="kc-sub">Для юных пилотов — безопасный и управляемый</div>
+        <div class="kc-specs">
+          <div class="kcs"><span class="kcs-label">Мощность</span><span class="kcs-val">6,5 л.с.</span></div>
+          <div class="kcs"><span class="kcs-label">Рост пилота</span><span class="kcs-val">от 135 см</span></div>
+          <div class="kcs"><span class="kcs-label">Тип</span><span class="kcs-val">Одноместный</span></div>
         </div>
-        <div class="price-val-row">
-          <div class="price-big" id="p-val">400</div>
-          <div class="price-cur">₽</div>
-        </div>
-        <div class="price-desc" id="p-desc">за 1 заезд · 10 минут · пн–пт</div>
-        <div class="price-includes">
-          <div class="pi-title">Что включено</div>
-          <div class="pi-item"><div class="pi-check">✓</div><div class="pi-text">Дрифт-карт с задним приводом</div></div>
-          <div class="pi-item"><div class="pi-check">✓</div><div class="pi-text">Шлем и перчатки</div></div>
-          <div class="pi-item"><div class="pi-check">✓</div><div class="pi-text">Инструктаж перед стартом</div></div>
-          <div class="pi-item"><div class="pi-check">✓</div><div class="pi-text">Зрители — бесплатно</div></div>
-          <div class="pi-item"><div class="pi-check">✓</div><div class="pi-text">Запись в таблицу рекордов</div></div>
-        </div>
-        <a href="#booking" class="price-cta">Записаться на заезд →</a>
+        <div class="kc-price">800₽</div>
+        <div class="kc-price-note">за заезд · 10 минут</div>
+        <a href="#booking" class="btn-blue" style="display:block;text-align:center;font-size:14px;padding:12px;">Записаться</a>
       </div>
-      <div class="price-right">
-        <div class="pr-title">Особые форматы</div>
-        <div class="pr-sub">Группа, праздник или командный чемпионат — организуем под вас</div>
-        <div class="extra-item">
-          <div class="ei-header">
-            <div class="ei-name">🎂 День рождения</div>
-            <div class="ei-price">от 3 500₽</div>
-          </div>
-          <div class="ei-desc">Аренда трассы для группы от 5 чел, шлемы на всех, диплом именинника, фото на финише</div>
+      <div class="kart-card featured rv">
+        <div class="kc-badge">Хит</div>
+        <div class="kc-icon">🔥</div>
+        <div class="kc-name">Взрослый карт</div>
+        <div class="kc-sub">Максимальная мощность — для настоящих гонщиков</div>
+        <div class="kc-specs">
+          <div class="kcs"><span class="kcs-label">Мощность</span><span class="kcs-val">9–12 л.с.</span></div>
+          <div class="kcs"><span class="kcs-label">Рост пилота</span><span class="kcs-val">от 150 см</span></div>
+          <div class="kcs"><span class="kcs-label">Тип</span><span class="kcs-val">Одноместный</span></div>
         </div>
-        <div class="extra-item">
-          <div class="ei-header">
-            <div class="ei-name">🏢 Корпоратив</div>
-            <div class="ei-price">от 8 000₽</div>
-          </div>
-          <div class="ei-desc">Трасса целиком для вашей команды, командные гонки, грамоты и призы победителям</div>
+        <div class="kc-price">1000₽</div>
+        <div class="kc-price-note">за заезд · 10 минут</div>
+        <a href="#booking" class="btn-yellow" style="display:block;text-align:center;font-size:14px;padding:12px;">Записаться</a>
+      </div>
+      <div class="kart-card rv">
+        <div class="kc-badge">Семейный</div>
+        <div class="kc-icon">👨‍👧</div>
+        <div class="kc-name">Дуэт</div>
+        <div class="kc-sub">Взрослый + ребёнок — гоняем вместе</div>
+        <div class="kc-specs">
+          <div class="kcs"><span class="kcs-label">Мощность</span><span class="kcs-val">9 л.с.</span></div>
+          <div class="kcs"><span class="kcs-label">Пассажир</span><span class="kcs-val">от 115 см</span></div>
+          <div class="kcs"><span class="kcs-label">Тип</span><span class="kcs-val">Двухместный</span></div>
         </div>
-        <div class="extra-item">
-          <div class="ei-header">
-            <div class="ei-name">🏆 Турнир</div>
-            <div class="ei-price">по запросу</div>
+        <div class="kc-price">1200₽</div>
+        <div class="kc-price-note">за заезд · 10 минут</div>
+        <a href="#booking" class="btn-blue" style="display:block;text-align:center;font-size:14px;padding:12px;">Записаться</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOYALTY TEASER -->
+<section id="loyalty">
+  <div class="lt-stripe"></div>
+  <div class="lt-inner">
+    <div class="rv">
+      <div class="stag light">Клуб гонщиков</div>
+      <h2 class="stitle white">Карточка пилота<br>GoKarting</h2>
+      <p class="ssub white">Копите очки с каждым заездом. Получайте бесплатные гонки, скидки и статус среди лучших пилотов Челябинска.</p>
+      <div class="lt-perks">
+        <div class="lt-perk">
+          <div class="lp-ico">⚡</div>
+          <div><div class="lp-t">100 очков за каждый заезд</div><div class="lp-d">Накапливайте и обменивайте на бесплатные заезды и скидки</div></div>
+        </div>
+        <div class="lt-perk">
+          <div class="lp-ico">🏆</div>
+          <div><div class="lp-t">4 уровня: Новичок → Легенда</div><div class="lp-d">На уровне «Легенда» — постоянная скидка 15% и приоритетная бронь</div></div>
+        </div>
+        <div class="lt-perk">
+          <div class="lp-ico">🎂</div>
+          <div><div class="lp-t">×3 очка в день рождения</div><div class="lp-d">Тройное начисление плюс бесплатный заезд в подарок</div></div>
+        </div>
+        <div class="lt-perk">
+          <div class="lp-ico">🔔</div>
+          <div><div class="lp-t">Push-уведомления об акциях</div><div class="lp-d">Первыми узнавайте о турнирах, скидках и закрытых гонках клуба</div></div>
+        </div>
+      </div>
+      <a href="loyalty.html" class="btn-yellow" style="display:inline-block;margin-top:32px;">🏁 Открыть карточку пилота</a>
+    </div>
+    <div class="rv">
+      <div class="phone-wrap">
+        <div class="pw-top">
+          <div class="pw-logo">🏁 GOKARTING CLUB</div>
+          <div class="pw-bell">🔔</div>
+        </div>
+        <div class="race-card">
+          <div class="rc-top">
+            <div class="rc-brand">GOKARTING</div>
+            <div class="rc-lvl">🔥 Пилот</div>
           </div>
-          <div class="ei-desc">Организуем соревнование для вашей группы с таблицей результатов и официальным награждением</div>
+          <div class="rc-pts">1 240</div>
+          <div class="rc-pts-label">гоночных очков</div>
+          <div class="rc-bar-bg"><div class="rc-bar"></div></div>
+          <div class="rc-bar-note"><span>1 240 / 2 000</span><span>До «Чемпиона»: 760</span></div>
+          <div class="rc-driver">Александр Громов</div>
+        </div>
+        <div class="pw-levels">
+          <div class="lvl"><div class="lvl-ico">🟢</div><div class="lvl-name">Новичок</div></div>
+          <div class="lvl active"><div class="lvl-ico">🔥</div><div class="lvl-name">Пилот</div></div>
+          <div class="lvl"><div class="lvl-ico">🏆</div><div class="lvl-name">Чемпион</div></div>
+          <div class="lvl"><div class="lvl-ico">👑</div><div class="lvl-name">Легенда</div></div>
+        </div>
+        <div class="pw-hist">
+          <div class="hist-title">История</div>
+          <div class="hist-row">
+            <div class="hist-l"><div class="hist-ico">🏎️</div><div class="hist-info"><div class="hist-name">Заезд · Взрослый</div><div class="hist-date">Сегодня, 19:40</div></div></div>
+            <div class="hist-pts plus">+100</div>
+          </div>
+          <div class="hist-row">
+            <div class="hist-l"><div class="hist-ico">🏆</div><div class="hist-info"><div class="hist-name">Турнир · 2 место</div><div class="hist-date">12 апр 2026</div></div></div>
+            <div class="hist-pts plus">+300</div>
+          </div>
+          <div class="hist-row">
+            <div class="hist-l"><div class="hist-ico">🎁</div><div class="hist-info"><div class="hist-name">Бесплатный заезд</div><div class="hist-date">5 апр 2026</div></div></div>
+            <div class="hist-pts minus">−500</div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- BIRTHDAY -->
-<section id="birthday">
-  <div class="bday-accent"></div>
+<!-- CLUB CTA -->
+<section id="club-cta">
   <div class="container">
-    <div class="bday-inner">
-      <div class="bday-left rv">
-        <div class="stag">Дни рождения</div>
-        <h2 class="stitle">Праздник,<br>который<br>запомнят</h2>
-        <p class="ssub">Дети уедут счастливыми. Родители — с закрытым вопросом «куда идти».</p>
-        <div class="bday-steps">
-          <div class="bstep">
-            <div class="bs-n">1</div>
-            <div class="bs-body"><div class="bs-t">Оставляешь заявку</div><div class="bs-d">Форма или WhatsApp — перезвоним за 30 мин, уточним детали</div></div>
-          </div>
-          <div class="bstep">
-            <div class="bs-n">2</div>
-            <div class="bs-body"><div class="bs-t">Приезжаете в день X</div><div class="bs-d">Трасса готова. Именинник едет первым — особый старт</div></div>
-          </div>
-          <div class="bstep">
-            <div class="bs-n">3</div>
-            <div class="bs-body"><div class="bs-t">Финиш и диплом</div><div class="bs-d">Именинник получает диплом «Чемпион трассы» и поздравление от команды</div></div>
-          </div>
-          <div class="bstep">
-            <div class="bs-n">4</div>
-            <div class="bs-body"><div class="bs-t">Все уезжают счастливыми</div><div class="bs-d">Дети с горящими глазами, родители с красивыми фото</div></div>
-          </div>
-        </div>
-      </div>
+    <div class="club-cta-inner">
       <div class="rv">
-        <div class="bday-card">
-          <div class="bc-icon">🏆</div>
-          <div class="bc-t">Праздник под ключ</div>
-          <div class="bc-d">Организуем всё — вы просто приезжаете и наслаждаетесь</div>
-          <div class="bc-list">
-            <div class="bc-item"><div class="bc-dot"></div><div class="bc-text">Аренда трассы (группа от 5 чел)</div></div>
-            <div class="bc-item"><div class="bc-dot"></div><div class="bc-text">Шлемы и перчатки на всех</div></div>
-            <div class="bc-item"><div class="bc-dot"></div><div class="bc-text">Именинник едет первым</div></div>
-            <div class="bc-item"><div class="bc-dot"></div><div class="bc-text">Диплом «Чемпион трассы»</div></div>
-            <div class="bc-item"><div class="bc-dot"></div><div class="bc-text">Поздравление от команды</div></div>
-            <div class="bc-item"><div class="bc-dot"></div><div class="bc-text">Фото на финише</div></div>
-          </div>
-          <div class="bc-price-row">
-            <div class="bc-from" style="margin-right:4px;">от</div>
-            <div class="bc-price">3 500</div>
-            <div class="bc-from">₽</div>
-          </div>
-          <div class="bc-note">группа от 5 человек · 1 час на трассе</div>
-          <a href="#booking" class="btn-yellow" style="display:block;text-align:center;">🎂 Забронировать праздник</a>
+        <div class="cta-stag">🏁 Клуб гонщиков</div>
+        <h2 class="cta-title">Вступи в клуб —<br>гоняй выгоднее</h2>
+        <p class="cta-desc">Карточка пилота прямо на телефоне. Очки за каждый заезд, бесплатные гонки и скидки для постоянных.</p>
+        <div class="cta-perks">
+          <div class="cta-perk"><div class="cp-ico">⚡</div><div class="cp-title">100 очков за заезд</div><div class="cp-desc">Копи и меняй на бесплатные гонки</div></div>
+          <div class="cta-perk"><div class="cp-ico">🎂</div><div class="cp-title">×3 в день рождения</div><div class="cp-desc">Тройные очки + бесплатный заезд</div></div>
+          <div class="cta-perk"><div class="cp-ico">🏆</div><div class="cp-title">Скидка до 15%</div><div class="cp-desc">На уровне Легенда — навсегда</div></div>
+          <div class="cta-perk"><div class="cp-ico">🔔</div><div class="cp-title">Первым об акциях</div><div class="cp-desc">Push до публичного анонса</div></div>
+        </div>
+        <a href="loyalty.html" class="btn-blue" style="display:inline-block;margin-top:28px;">🏁 Открыть карточку пилота</a>
+      </div>
+      <div class="rv cta-right">
+        <div class="cta-big-num">1</div>
+        <div class="cta-card-preview">
+          <div class="cp-brand">GOKARTING CLUB</div>
+          <div class="cp-pts-row"><div class="cp-pts">1 240</div><div class="cp-pts-label">очков</div></div>
+          <div class="cp-bar-bg"><div class="cp-bar"></div></div>
+          <div class="cp-driver">Александр Громов · 🔥 Пилот</div>
         </div>
       </div>
     </div>
@@ -503,39 +571,31 @@ footer{background:var(--black);padding:32px 28px;}
         <div class="fg"><label>Тип мероприятия</label>
           <select>
             <option value="">Выберите...</option>
-            <option>Просто покататься</option>
+            <option>Заезд на картинге</option>
             <option>День рождения</option>
             <option>Корпоратив</option>
-            <option>Турнир / соревнование</option>
+            <option>Школа картинга</option>
+            <option>Аренда картодрома</option>
+            <option>Турнир</option>
           </select>
         </div>
         <div class="fg-row">
           <div class="fg"><label>Дата</label><input type="date"></div>
-          <div class="fg"><label>Кол-во человек</label><input type="number" placeholder="5" min="1"></div>
+          <div class="fg"><label>Кол-во человек</label><input type="number" placeholder="1" min="1"></div>
         </div>
-        <div class="fg"><label>Пожелания</label><textarea placeholder="Например: хотим принести торт, нужен фотограф..."></textarea></div>
+        <div class="fg"><label>Пожелания</label><textarea placeholder="Тип карта, время, особые пожелания..."></textarea></div>
         <button class="form-submit" onclick="showModal()">Отправить заявку →</button>
         <p class="form-hint">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</p>
       </div>
       <div class="contacts-side rv">
         <div class="cs-title">Или напишите нам</div>
-        <a href="tel:+79911745113" class="clink">
-          <div class="cl-ico">📞</div>
-          <div><div class="cl-label">Телефон</div><div class="cl-val">+7 (991) 174-51-13</div></div>
-        </a>
-        <a href="https://wa.me/79911745113" class="clink">
-          <div class="cl-ico">💬</div>
-          <div><div class="cl-label">WhatsApp</div><div class="cl-val">Написать сейчас</div></div>
-        </a>
-        <a href="https://t.me/Aslyamov74" class="clink">
-          <div class="cl-ico">✈️</div>
-          <div><div class="cl-label">Telegram</div><div class="cl-val">@CrazyCartChe</div></div>
-        </a>
+        <a href="tel:+79823330581" class="clink"><div class="cl-ico">📞</div><div><div class="cl-label">Телефон</div><div class="cl-val">+7 (982) 333-05-81</div></div></a>
+        <a href="https://wa.me/79823330581" class="clink"><div class="cl-ico">💬</div><div><div class="cl-label">WhatsApp</div><div class="cl-val">Написать сейчас</div></div></a>
+        <a href="mailto:info@go-kart.ru" class="clink"><div class="cl-ico">✉️</div><div><div class="cl-label">Email</div><div class="cl-val">info@go-kart.ru</div></div></a>
         <div class="hours-block">
           <div class="hb-title">Режим работы</div>
-          <div class="hb-row"><span class="hb-day">Пн – Пт</span><span class="hb-time">10:00 – 22:00</span></div>
-          <div class="hb-row"><span class="hb-day">Сб – Вс</span><span class="hb-time">10:00 – 23:00</span></div>
-          <div class="hb-row"><span class="hb-day">Праздники</span><span class="hb-time">10:00 – 23:00</span></div>
+          <div class="hb-row"><span class="hb-day">Пн – Вс</span><span class="hb-time">11:00 – 23:00</span></div>
+          <div class="hb-row"><span class="hb-day">Без выходных</span><span class="hb-time">Всесезонно</span></div>
         </div>
       </div>
     </div>
@@ -545,28 +605,25 @@ footer{background:var(--black);padding:32px 28px;}
 <!-- REVIEWS -->
 <section id="reviews">
   <div class="container">
-    <div class="rv">
-      <div class="stag">Отзывы</div>
-      <h2 class="stitle">Гонщики<br>уже оценили</h2>
-    </div>
+    <div class="rv"><div class="stag">Отзывы</div><h2 class="stitle">Пилоты уже оценили</h2></div>
     <div class="rev-grid">
       <div class="rev-card rv">
         <div class="rev-quote">"</div>
         <div class="rev-stars">★★★★★</div>
-        <div class="rev-text">Сын 8 лет в полном восторге! Первый раз на картинге — уже просит снова. Инструктор помог освоиться, всё безопасно. Вернёмся!</div>
-        <div class="rev-author"><div class="rev-av">АЗ</div><div><div class="rev-name">Анна Захарова</div><div class="rev-date">8 апреля 2026</div></div></div>
+        <div class="rev-text">Самая крутая трасса в Челябинске — 450 метров это серьёзно. Бензиновые карты дают настоящее ощущение гонки. Ездим регулярно с командой.</div>
+        <div class="rev-author"><div class="rev-av">ДМ</div><div><div class="rev-name">Дмитрий Малышев</div><div class="rev-date">14 апреля 2026</div></div></div>
       </div>
       <div class="rev-card rv">
         <div class="rev-quote">"</div>
         <div class="rev-stars">★★★★★</div>
-        <div class="rev-text">День рождения — 12 детей, всё организовали сами. Диплом именинника дети выпросили домой. Цена адекватная, всё включено!</div>
-        <div class="rev-author"><div class="rev-av">МС</div><div><div class="rev-name">Михаил Сидоров</div><div class="rev-date">1 апреля 2026</div></div></div>
+        <div class="rev-text">Брали аренду для корпоратива — 15 человек. Всё организовали сами, выдали комбинезоны. Адреналин зашкаливал. Коллеги в восторге!</div>
+        <div class="rev-author"><div class="rev-av">АП</div><div><div class="rev-name">Анна Петрова</div><div class="rev-date">5 апреля 2026</div></div></div>
       </div>
       <div class="rev-card rv">
         <div class="rev-quote">"</div>
         <div class="rev-stars">★★★★★</div>
-        <div class="rev-text">Корпоратив — команда в диком восторге! Лучше боулинга, серьёзно. Адреналин, смех, командный дух. Будем ещё!</div>
-        <div class="rev-author"><div class="rev-av">ОН</div><div><div class="rev-name">Ольга Никитина</div><div class="rev-date">25 марта 2026</div></div></div>
+        <div class="rev-text">Записали сына в школу картинга — через месяц уже участвовал в турнире. Инструкторы профессиональные, всё объясняют. Отличное место!</div>
+        <div class="rev-author"><div class="rev-av">ИК</div><div><div class="rev-name">Ирина Козлова</div><div class="rev-date">28 марта 2026</div></div></div>
       </div>
     </div>
   </div>
@@ -575,64 +632,47 @@ footer{background:var(--black);padding:32px 28px;}
 <!-- LOCATION -->
 <section id="location">
   <div class="container">
-    <div class="rv">
-      <div class="stag">Адрес</div>
-      <h2 class="stitle">Ждём вас!</h2>
-    </div>
-    <div class="loc-wrap">
+    <div class="rv"><div class="stag">Адрес</div><h2 class="stitle">Ждём вас!</h2></div>
+    <div class="loc-grid">
       <div class="loc-items rv">
-        <div class="loc-item"><div class="loc-ico">🏢</div><div><div class="loc-t">Адрес</div><div class="loc-d">Челябинск, ТРК [название], [этаж]</div></div></div>
-        <div class="loc-item"><div class="loc-ico">🕐</div><div><div class="loc-t">Режим работы</div><div class="loc-d">Пн–Пт 10:00–22:00 · Сб–Вс и праздники 10:00–23:00</div></div></div>
-        <div class="loc-item"><div class="loc-ico">🚗</div><div><div class="loc-t">Парковка</div><div class="loc-d">Бесплатная — без проблем в любой день</div></div></div>
+        <div class="loc-item"><div class="loc-ico">📍</div><div><div class="loc-t">Адрес</div><div class="loc-d">ТРЦ Горки, Артиллерийская ул. 136, 2 этаж<br>Ориентир: ул. Купеческая 31</div></div></div>
+        <div class="loc-item"><div class="loc-ico">🕐</div><div><div class="loc-t">Режим работы</div><div class="loc-d">Ежедневно, без выходных<br>с 11:00 до 23:00</div></div></div>
+        <div class="loc-item"><div class="loc-ico">🚗</div><div><div class="loc-t">Парковка</div><div class="loc-d">Бесплатная парковка у ТРЦ Горки</div></div></div>
         <div class="loc-btns">
-          <a href="tel:+79911745113" class="btn-yellow">📞 Позвонить</a>
-          <a href="https://wa.me/79911745113" class="btn-outline" style="color:var(--black);border-color:var(--black);">💬 WhatsApp</a>
+          <a href="tel:+79823330581" class="btn-blue">📞 Позвонить</a>
+          <a href="https://wa.me/79823330581" class="btn-outline-b">💬 WhatsApp</a>
         </div>
       </div>
-      <div class="loc-map rv"><span>📍</span>Карта добавляется при деплое</div>
+      <div class="loc-map rv"><span>📍</span>Карта при деплое</div>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="footer-in">
-    <div class="footer-logo"><span class="cc">CRAZY</span>CART</div>
-    <div class="footer-copy">Картодром в Челябинске · Ежедневно 10:00–22:00</div>
+    <div class="footer-logo"><span class="go">GO</span>KARTING</div>
+    <div class="footer-copy">Картодром Челябинск · Ежедневно 11:00–23:00 · go-kart.ru</div>
     <a href="#" class="footer-link">Политика конфиденциальности</a>
   </div>
 </footer>
 
-<!-- MODAL -->
 <div class="modal-bg" id="modal">
   <div class="modal">
     <div class="modal-ico">🏁</div>
     <div class="modal-t">Заявка отправлена!</div>
-    <div class="modal-d">Перезвоним в течение 30 минут и подберём программу для вашего мероприятия</div>
+    <div class="modal-d">Перезвоним в течение 30 минут и подберём удобное время для вашего заезда</div>
     <div class="modal-actions">
       <button class="modal-btn yellow" onclick="closeModal()">Отлично!</button>
-      <a href="https://wa.me/79911745113" class="modal-btn dark">💬 WhatsApp</a>
+      <a href="https://wa.me/79823330581" class="modal-btn dark">💬 WhatsApp</a>
     </div>
   </div>
 </div>
 
 <script>
-// reveal
 const obs = new IntersectionObserver(es => es.forEach(e => {
   if(e.isIntersecting) e.target.classList.add('vis');
 }), {threshold:0.08});
 document.querySelectorAll('.rv').forEach(el => obs.observe(el));
-
-// price
-function setDay(d,btn){
-  document.querySelectorAll('.pt').forEach(b=>b.classList.remove('on'));
-  btn.classList.add('on');
-  document.getElementById('p-val').textContent = d==='wd'?'400':'500';
-  document.getElementById('p-desc').textContent = d==='wd'
-    ? 'за 1 заезд · 10 минут · пн–пт'
-    : 'за 1 заезд · 10 минут · сб–вс';
-}
-
-// modal
 function showModal(){document.getElementById('modal').classList.add('open');}
 function closeModal(){document.getElementById('modal').classList.remove('open');}
 document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)closeModal();});
