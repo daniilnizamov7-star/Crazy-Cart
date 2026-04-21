@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>GoKarting Club — Карточка пилота</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f3ef;--white:#ffffff;--off:#eceae4;--light:#e5e2da;
+  --black:#0c0c0c;--gray:#686868;--gray2:#afa89e;--border:#ddd8ce;
+  --blue:#1535d4;--blue2:#1e42e8;--blue-dim:rgba(21,53,212,0.08);--blue-border:rgba(21,53,212,0.22);
+  --yellow:#ffc900;--green:#18b85a;--red:#d42200;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;overflow:hidden;}
+body{background:var(--bg);color:var(--black);font-family:'Barlow',sans-serif;display:flex;flex-direction:column;max-width:480px;margin:0 auto;position:relative;}
+
+/* TOP BAR */
+.topbar{background:var(--black);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.tb-logo{font-family:'Bebas Neue',sans-serif;font-size:18px;color:#fff;letter-spacing:1px;}
+.tb-logo span{color:var(--yellow);}
+.tb-sub{font-size:10px;color:rgba(255,255,255,.35);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-top:1px;}
+.tb-bell{width:36px;height:36px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;position:relative;flex-shrink:0;}
+.tb-bell-dot{position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--red);border:2px solid var(--black);}
+
+/* SCROLL AREA */
+.scroll-area{flex:1;overflow-y:auto;padding-bottom:70px;}
+.scroll-area::-webkit-scrollbar{display:none;}
+
+/* RACE CARD */
+.card-section{padding:16px 16px 0;}
+.race-card{background:linear-gradient(135deg,#060c28,#0d1844,#080f38);border:1px solid rgba(30,66,232,.3);border-radius:16px;padding:22px;position:relative;overflow:hidden;}
+.race-card::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(30,66,232,.25),transparent 70%);pointer-events:none;}
+.race-card::after{content:'GOKARTING CLUB';position:absolute;bottom:14px;right:16px;font-family:'Bebas Neue',sans-serif;font-size:9px;color:rgba(30,66,232,.3);letter-spacing:2px;pointer-events:none;}
+.rc-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.rc-brand{font-family:'Bebas Neue',sans-serif;font-size:14px;color:var(--blue2);letter-spacing:1px;}
+.rc-level-pill{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:100px;padding:4px 12px;}
+.rc-level-ico{font-size:13px;}
+.rc-level-name{font-size:10px;font-weight:700;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.5px;}
+.rc-points{font-family:'Bebas Neue',sans-serif;font-size:56px;color:#fff;line-height:.9;margin-bottom:4px;}
+.rc-points-label{font-size:11px;color:rgba(255,255,255,.3);margin-bottom:14px;font-weight:600;}
+.rc-progress-bg{background:rgba(255,255,255,.07);border-radius:100px;height:5px;margin-bottom:5px;}
+.rc-progress{width:62%;background:linear-gradient(90deg,var(--blue2),#5577ff);border-radius:100px;height:5px;position:relative;}
+.rc-progress::after{content:'';position:absolute;right:-1px;top:50%;transform:translateY(-50%);width:9px;height:9px;border-radius:50%;background:#5577ff;box-shadow:0 0 8px rgba(85,119,255,.8);}
+.rc-progress-note{display:flex;justify-content:space-between;font-size:10px;color:rgba(255,255,255,.25);}
+.rc-footer{display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.06);}
+.rc-driver{font-family:'Bebas Neue',sans-serif;font-size:16px;color:#fff;letter-spacing:.5px;}
+.rc-id{font-size:10px;color:rgba(255,255,255,.25);letter-spacing:1px;font-family:'Courier New',monospace;}
+
+/* LEVELS */
+.section{padding:14px 16px 0;}
+.section-label{font-size:11px;font-weight:800;color:var(--gray2);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;}
+.levels-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+.level-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:10px 4px;text-align:center;}
+.level-card.done{background:rgba(24,184,90,.06);border-color:rgba(24,184,90,.2);}
+.level-card.active{background:var(--blue-dim);border-color:var(--blue-border);}
+.level-card.locked{opacity:.5;}
+.lc-ico{font-size:18px;margin-bottom:4px;}
+.lc-name{font-size:9px;font-weight:800;color:var(--gray);text-transform:uppercase;letter-spacing:.3px;}
+.level-card.active .lc-name{color:var(--blue2);}
+.level-card.done .lc-name{color:var(--green);}
+.lc-range{font-size:8px;color:var(--gray2);margin-top:2px;}
+
+/* ACTIONS */
+.actions-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 16px 0;}
+.action-btn{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:14px 12px;text-align:center;cursor:pointer;transition:all .2s;text-decoration:none;}
+.action-btn:hover{border-color:var(--blue-border);background:var(--blue-dim);}
+.ab-ico{font-size:22px;margin-bottom:6px;}
+.ab-title{font-size:12px;font-weight:800;color:var(--black);}
+.ab-sub{font-size:10px;color:var(--gray2);margin-top:2px;}
+
+/* TABS */
+.tabs-wrap{padding:14px 16px 0;}
+.tabs{display:flex;background:var(--white);border:1px solid var(--border);border-radius:8px;padding:3px;}
+.tab{flex:1;padding:8px;text-align:center;border-radius:6px;font-size:12px;font-weight:800;color:var(--gray);cursor:pointer;transition:all .2s;text-transform:uppercase;letter-spacing:.5px;}
+.tab.active{background:var(--black);color:var(--yellow);}
+.tab-content{display:none;padding:12px 16px 0;}
+.tab-content.active{display:block;}
+
+/* HISTORY */
+.hist-list{background:var(--white);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.hist-item{display:flex;align-items:center;gap:12px;padding:13px 14px;border-bottom:1px solid var(--border);}
+.hist-item:last-child{border-bottom:none;}
+.hi-ico{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.hi-ico.race{background:var(--blue-dim);}
+.hi-ico.bonus{background:rgba(255,201,0,.1);}
+.hi-ico.redeem{background:rgba(24,184,90,.08);}
+.hi-ico.tournament{background:rgba(180,0,220,.06);}
+.hi-body{flex:1;}
+.hi-name{font-size:13px;font-weight:700;color:var(--black);}
+.hi-date{font-size:10px;color:var(--gray2);margin-top:1px;}
+.hi-pts{font-family:'Bebas Neue',sans-serif;font-size:16px;}
+.hi-pts.plus{color:var(--green);}
+.hi-pts.minus{color:var(--red);}
+
+/* PROMOS */
+.promo-list{display:flex;flex-direction:column;gap:8px;}
+.promo-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:14px;display:flex;gap:12px;align-items:flex-start;}
+.promo-card.hot{border-color:var(--blue-border);background:var(--blue-dim);}
+.pc-ico{width:40px;height:40px;background:var(--off);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.pc-body{flex:1;}
+.pc-title{font-size:13px;font-weight:800;color:var(--black);margin-bottom:3px;}
+.pc-desc{font-size:12px;color:var(--gray);line-height:1.5;margin-bottom:6px;}
+.pc-badge{display:inline-block;font-size:10px;font-weight:800;padding:3px 8px;border-radius:100px;}
+.pc-badge.blue{background:var(--blue-dim);color:var(--blue2);}
+.pc-badge.yellow{background:rgba(255,201,0,.15);color:#a07000;}
+.pc-badge.green{background:rgba(24,184,90,.1);color:var(--green);}
+.pc-timer{font-size:10px;color:var(--gray2);margin-top:4px;}
+
+/* PERKS */
+.perks-list{background:var(--white);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.perk-item{display:flex;align-items:center;gap:12px;padding:13px 14px;border-bottom:1px solid var(--border);}
+.perk-item:last-child{border-bottom:none;}
+.perk-ico{font-size:20px;width:32px;text-align:center;flex-shrink:0;}
+.perk-body{flex:1;}
+.perk-title{font-size:13px;font-weight:700;color:var(--black);}
+.perk-desc{font-size:11px;color:var(--gray2);margin-top:1px;}
+.perk-status{font-size:11px;font-weight:800;}
+.perk-status.active{color:var(--green);}
+.perk-status.locked{color:var(--gray2);}
+
+/* QR SECTION */
+.qr-section{padding:14px 16px 0;}
+.qr-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:24px;text-align:center;}
+.qr-box{width:150px;height:150px;background:var(--black);border-radius:10px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.qr-inner{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(7,1fr);gap:2px;width:120px;height:120px;}
+.qr-cell{border-radius:1px;}
+.qr-box-corner{position:absolute;border:3px solid #fff;width:28px;height:28px;border-radius:3px;}
+.qr-box-corner.tl{top:12px;left:12px;border-right:none;border-bottom:none;}
+.qr-box-corner.tr{top:12px;right:12px;border-left:none;border-bottom:none;}
+.qr-box-corner.bl{bottom:12px;left:12px;border-right:none;border-top:none;}
+.qr-center{position:absolute;width:50px;height:50px;border:2px solid rgba(255,255,255,.15);border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:11px;color:rgba(255,255,255,.5);letter-spacing:1px;}
+.qr-title{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:1px;color:var(--black);margin-bottom:6px;}
+.qr-desc{font-size:12px;color:var(--gray);line-height:1.5;margin-bottom:14px;}
+.qr-id{font-family:'Courier New',monospace;font-size:11px;color:var(--gray2);letter-spacing:2px;margin-bottom:16px;}
+.qr-actions{display:flex;gap:8px;justify-content:center;}
+.qr-btn{padding:10px 20px;border-radius:6px;font-family:'Barlow',sans-serif;font-weight:800;font-size:13px;border:none;cursor:pointer;text-transform:uppercase;letter-spacing:.5px;}
+.qr-btn.primary{background:var(--black);color:var(--yellow);}
+.qr-btn.secondary{background:var(--off);color:var(--black);border:1px solid var(--border);}
+
+/* BOTTOM NAV */
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--white);border-top:2px solid var(--border);display:flex;z-index:100;}
+.bn-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 12px;cursor:pointer;}
+.bn-ico{font-size:20px;line-height:1;}
+.bn-label{font-size:9px;font-weight:800;color:var(--gray2);text-transform:uppercase;letter-spacing:.5px;}
+.bn-item.active .bn-label{color:var(--blue2);}
+
+/* NOTIFY SHEET */
+.sheet-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;display:none;align-items:flex-end;justify-content:center;}
+.sheet-overlay.open{display:flex;}
+.sheet{background:#fff;border-radius:16px 16px 0 0;padding:24px 24px 36px;width:100%;max-width:480px;}
+.sheet-handle{width:40px;height:4px;background:var(--border);border-radius:100px;margin:0 auto 20px;}
+.sheet-title{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;margin-bottom:8px;}
+.sheet-desc{font-size:13px;color:var(--gray);margin-bottom:20px;line-height:1.6;}
+.sheet-btn{width:100%;background:var(--black);color:var(--yellow);font-family:'Barlow',sans-serif;font-weight:800;font-size:14px;padding:14px;border:none;cursor:pointer;border-radius:6px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;}
+.sheet-btn-sec{width:100%;background:var(--off);color:var(--gray);font-family:'Barlow',sans-serif;font-weight:700;font-size:14px;padding:12px;border:1px solid var(--border);cursor:pointer;border-radius:6px;}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div>
+    <div class="tb-logo"><span>GO</span>KARTING</div>
+    <div class="tb-sub">Клуб гонщиков</div>
+  </div>
+  <div class="tb-bell" onclick="openSheet()">
+    🔔
+    <div class="tb-bell-dot"></div>
+  </div>
+</div>
+
+<!-- SCROLL -->
+<div class="scroll-area" id="scroll">
+
+  <!-- RACE CARD -->
+  <div class="card-section">
+    <div class="race-card">
+      <div class="rc-header">
+        <div class="rc-brand">GOKARTING</div>
+        <div class="rc-level-pill">
+          <div class="rc-level-ico">🔥</div>
+          <div class="rc-level-name">Пилот</div>
+        </div>
+      </div>
+      <div class="rc-points">1 240</div>
+      <div class="rc-points-label">гоночных очков</div>
+      <div class="rc-progress-bg"><div class="rc-progress"></div></div>
+      <div class="rc-progress-note"><span>1 240 / 2 000</span><span>До Чемпиона: 760 очков</span></div>
+      <div class="rc-footer">
+        <div class="rc-driver">Александр Громов</div>
+        <div class="rc-id">GKT · 2025 · 1240</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEVELS -->
+  <div class="section">
+    <div class="section-label">Уровни гонщика</div>
+    <div class="levels-grid">
+      <div class="level-card done"><div class="lc-ico">✅</div><div class="lc-name">Новичок</div><div class="lc-range">0–499</div></div>
+      <div class="level-card active"><div class="lc-ico">🔥</div><div class="lc-name">Пилот</div><div class="lc-range">500–1999</div></div>
+      <div class="level-card"><div class="lc-ico">🏆</div><div class="lc-name">Чемпион</div><div class="lc-range">2000–4999</div></div>
+      <div class="level-card locked"><div class="lc-ico">👑</div><div class="lc-name">Легенда</div><div class="lc-range">5000+</div></div>
+    </div>
+  </div>
+
+  <!-- QUICK ACTIONS -->
+  <div class="actions-grid">
+    <div class="action-btn" onclick="showTab('tab-qr')">
+      <div class="ab-ico">📲</div>
+      <div class="ab-title">Мой QR-код</div>
+      <div class="ab-sub">Показать на стойке</div>
+    </div>
+    <div class="action-btn" onclick="showTab('tab-promos')">
+      <div class="ab-ico">🎁</div>
+      <div class="ab-title">Акции</div>
+      <div class="ab-sub">3 активных</div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs-wrap">
+    <div class="tabs">
+      <div class="tab active" onclick="showTab('tab-hist')">История</div>
+      <div class="tab" onclick="showTab('tab-promos')">Акции</div>
+      <div class="tab" onclick="showTab('tab-perks')">Плюсы</div>
+      <div class="tab" onclick="showTab('tab-qr')">QR-код</div>
+    </div>
+  </div>
+
+  <!-- ИСТОРИЯ -->
+  <div class="tab-content active" id="tab-hist">
+    <div class="hist-list">
+      <div class="hist-item">
+        <div class="hi-ico race">🏎️</div>
+        <div class="hi-body"><div class="hi-name">Заезд · Взрослый карт</div><div class="hi-date">Сегодня, 19:40</div></div>
+        <div class="hi-pts plus">+100</div>
+      </div>
+      <div class="hist-item">
+        <div class="hi-ico tournament">🏆</div>
+        <div class="hi-body"><div class="hi-name">Турнир · 2 место</div><div class="hi-date">12 апр 2026</div></div>
+        <div class="hi-pts plus">+300</div>
+      </div>
+      <div class="hist-item">
+        <div class="hi-ico race">🏎️</div>
+        <div class="hi-body"><div class="hi-name">Заезд · Взрослый карт</div><div class="hi-date">10 апр 2026</div></div>
+        <div class="hi-pts plus">+100</div>
+      </div>
+      <div class="hist-item">
+        <div class="hi-ico redeem">🎟️</div>
+        <div class="hi-body"><div class="hi-name">Бесплатный заезд</div><div class="hi-date">5 апр 2026</div></div>
+        <div class="hi-pts minus">−500</div>
+      </div>
+      <div class="hist-item">
+        <div class="hi-ico bonus">🎂</div>
+        <div class="hi-body"><div class="hi-name">Бонус день рождения ×3</div><div class="hi-date">1 апр 2026</div></div>
+        <div class="hi-pts plus">+300</div>
+      </div>
+      <div class="hist-item">
+        <div class="hi-ico race">🏎️</div>
+        <div class="hi-body"><div class="hi-name">Заезд · Дуэт</div><div class="hi-date">28 мар 2026</div></div>
+        <div class="hi-pts plus">+100</div>
+      </div>
+      <div class="hist-item">
+        <div class="hi-ico race">🏎️</div>
+        <div class="hi-body"><div class="hi-name">Заезд · Взрослый карт</div><div class="hi-date">20 мар 2026</div></div>
+        <div class="hi-pts plus">+100</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- АКЦИИ -->
+  <div class="tab-content" id="tab-promos">
+    <div class="promo-list">
+      <div class="promo-card hot">
+        <div class="pc-ico">⚡</div>
+        <div class="pc-body">
+          <div class="pc-title">Двойные очки по воскресеньям</div>
+          <div class="pc-desc">Каждое воскресенье апреля — ×2 очка за любой заезд</div>
+          <div class="pc-badge blue">Активна сейчас</div>
+          <div class="pc-timer">⏱ До 30 апреля 2026</div>
+        </div>
+      </div>
+      <div class="promo-card">
+        <div class="pc-ico">🎂</div>
+        <div class="pc-body">
+          <div class="pc-title">×3 очка в день рождения</div>
+          <div class="pc-desc">Тройное начисление + бесплатный заезд в подарок имениннику</div>
+          <div class="pc-badge yellow">Постоянная</div>
+        </div>
+      </div>
+      <div class="promo-card">
+        <div class="pc-ico">👥</div>
+        <div class="pc-body">
+          <div class="pc-title">Приведи друга — +200 очков</div>
+          <div class="pc-desc">Поделись ссылкой на клуб. Когда друг совершит первый заезд — оба получают бонус</div>
+          <div class="pc-badge green">+200 очков</div>
+          <div class="pc-timer">⏱ До 1 мая 2026</div>
+        </div>
+      </div>
+      <div class="promo-card">
+        <div class="pc-ico">🏎️</div>
+        <div class="pc-body">
+          <div class="pc-title">5 заездов = 1 бесплатный</div>
+          <div class="pc-desc">Купи абонемент на 5 заездов и получи 6-й в подарок. Доступно с уровня Пилот</div>
+          <div class="pc-badge blue">Для Пилота и выше</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ПЛЮСЫ -->
+  <div class="tab-content" id="tab-perks">
+    <div class="perks-list">
+      <div class="perk-item">
+        <div class="perk-ico">🎟️</div>
+        <div class="perk-body"><div class="perk-title">Бесплатный заезд за 500 очков</div><div class="perk-desc">Обменяйте накопленные очки на заезд</div></div>
+        <div class="perk-status active">Доступно</div>
+      </div>
+      <div class="perk-item">
+        <div class="perk-ico">🎂</div>
+        <div class="perk-body"><div class="perk-title">×3 очка в день рождения</div><div class="perk-desc">Плюс бесплатный заезд в подарок</div></div>
+        <div class="perk-status active">Активно</div>
+      </div>
+      <div class="perk-item">
+        <div class="perk-ico">⚡</div>
+        <div class="perk-body"><div class="perk-title">Двойные очки по воскресеньям</div><div class="perk-desc">×2 в течение апреля</div></div>
+        <div class="perk-status active">Активно</div>
+      </div>
+      <div class="perk-item">
+        <div class="perk-ico">📣</div>
+        <div class="perk-body"><div class="perk-title">Ранний доступ к акциям</div><div class="perk-desc">Push за 24 часа до публичного анонса</div></div>
+        <div class="perk-status active">Активно</div>
+      </div>
+      <div class="perk-item">
+        <div class="perk-ico">🏷️</div>
+        <div class="perk-body"><div class="perk-title">Скидка 10% · Уровень Чемпион</div><div class="perk-desc">Постоянная скидка на все заезды</div></div>
+        <div class="perk-status locked">С 2000 очков</div>
+      </div>
+      <div class="perk-item">
+        <div class="perk-ico">👑</div>
+        <div class="perk-body"><div class="perk-title">Скидка 15% · Уровень Легенда</div><div class="perk-desc">Приоритетная бронь без очереди</div></div>
+        <div class="perk-status locked">С 5000 очков</div>
+      </div>
+      <div class="perk-item">
+        <div class="perk-ico">🏆</div>
+        <div class="perk-body"><div class="perk-title">Участие в закрытых турнирах</div><div class="perk-desc">Только для участников клуба</div></div>
+        <div class="perk-status active">Доступно</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR -->
+  <div class="tab-content" id="tab-qr">
+    <div class="qr-section" style="padding-top:0;">
+      <div class="qr-card">
+        <div class="qr-box">
+          <div class="qr-box-corner tl"></div>
+          <div class="qr-box-corner tr"></div>
+          <div class="qr-box-corner bl"></div>
+          <div class="qr-center">GKT</div>
+        </div>
+        <div class="qr-title">Предъявите на стойке</div>
+        <div class="qr-desc">Покажите этот экран администратору или поднесите к QR-сканеру для начисления очков</div>
+        <div class="qr-id">GKT · 2025 · 1240</div>
+        <div class="qr-actions">
+          <button class="qr-btn primary">📲 На экран</button>
+          <button class="qr-btn secondary">📤 Поделиться</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /scroll-area -->
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <div class="bn-item active" onclick="showPage('card')">
+    <div class="bn-ico">💳</div>
+    <div class="bn-label">Карта</div>
+  </div>
+  <div class="bn-item" onclick="showPage('promos')">
+    <div class="bn-ico">🎁</div>
+    <div class="bn-label">Акции</div>
+  </div>
+  <div class="bn-item" onclick="showPage('perks')">
+    <div class="bn-ico">👑</div>
+    <div class="bn-label">Плюсы</div>
+  </div>
+  <div class="bn-item" onclick="showPage('qr')">
+    <div class="bn-ico">📲</div>
+    <div class="bn-label">QR-код</div>
+  </div>
+</div>
+
+<!-- NOTIFY SHEET -->
+<div class="sheet-overlay" id="sheet">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title">Включить уведомления</div>
+    <div class="sheet-desc">Получайте Push-уведомления об акциях, турнирах и начислении очков — первыми, до публичного анонса</div>
+    <button class="sheet-btn" onclick="closeSheet()">🔔 Включить уведомления</button>
+    <button class="sheet-btn-sec" onclick="closeSheet()">Позже</button>
+  </div>
+</div>
+
+<script>
+// TABS
+function showTab(id) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const map = {'tab-hist':0,'tab-promos':1,'tab-perks':2,'tab-qr':3};
+  document.querySelectorAll('.tab')[map[id]]?.classList.add('active');
+  document.getElementById('scroll').scrollTo({top:0,behavior:'smooth'});
+}
+
+// BOTTOM NAV → TABS
+function showPage(p) {
+  document.querySelectorAll('.bn-item').forEach(b => b.classList.remove('active'));
+  const map = {card:'tab-hist',promos:'tab-promos',perks:'tab-perks',qr:'tab-qr'};
+  const idx = {card:0,promos:1,perks:2,qr:3};
+  showTab(map[p]);
+  document.querySelectorAll('.bn-item')[idx[p]]?.classList.add('active');
+}
+
+// SHEET
+function openSheet(){document.getElementById('sheet').classList.add('open');}
+function closeSheet(){document.getElementById('sheet').classList.remove('open');}
+document.getElementById('sheet').addEventListener('click',function(e){if(e.target===this)closeSheet();});
+</script>
+</body>
+</html>
